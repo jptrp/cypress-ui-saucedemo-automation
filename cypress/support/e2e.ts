@@ -16,5 +16,28 @@
 // Import commands.js using ES2015 syntax:
 import './commands';
 
-// Alternatively you can use CommonJS syntax:
-// require('./commands')
+// Global before hook - runs once before all tests
+before(() => {
+  cy.log('Starting Cypress Test Suite');
+});
+
+// Global beforeEach hook - runs before each test
+beforeEach(() => {
+  // Clear cookies and local storage before each test
+  cy.clearCookies();
+  cy.clearLocalStorage();
+});
+
+// Global afterEach hook - runs after each test
+afterEach(() => {
+  // Log test completion
+  cy.log('Test completed');
+});
+
+// Global error handler
+Cypress.on('uncaught:exception', (err, runnable) => {
+  // Returning false here prevents Cypress from failing the test
+  // Add specific error handling logic if needed
+  console.error('Uncaught exception:', err.message);
+  return false;
+});

@@ -1,0 +1,32 @@
+{
+  "standard_user": {
+    "username": "standard_user",
+    "password": "secret_sauce",
+    "description": "Standard user with full access"
+  },
+  "locked_out_user": {
+    "username": "locked_out_user",
+    "password": "secret_sauce",
+    "description": "Locked out user - cannot login"
+  },
+  "problem_user": {
+    "username": "problem_user",
+    "password": "secret_sauce",
+    "description": "User experiencing problems"
+  },
+  "performance_glitch_user": {
+    "username": "performance_glitch_user",
+    "password": "secret_sauce",
+    "description": "User with performance issues"
+  },
+  "invalid_user": {
+    "username": "invalid_user",
+    "password": "wrong_password",
+    "description": "Invalid credentials for negative testing"
+  },
+  "empty_credentials": {
+    "username": "",
+    "password": "",
+    "description": "Empty credentials for validation testing"
+  }
+}

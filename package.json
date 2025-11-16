@@ -1,27 +1,46 @@
 {
   "name": "cypress-ui-saucedemo-automation",
   "version": "1.0.0",
-  "description": "UI automation testing for Saucedemo using Cypress",
+  "description": "Production-ready UI automation framework for Saucedemo using Cypress, TypeScript, and Page Object Model",
   "main": "index.js",
   "scripts": {
     "cy:open": "cypress open",
     "cy:run": "cypress run",
     "cy:run:chrome": "cypress run --browser chrome",
     "cy:run:firefox": "cypress run --browser firefox",
-    "cy:run:headed": "cypress run --headed"
+    "cy:run:edge": "cypress run --browser edge",
+    "cy:run:headed": "cypress run --headed",
+    "cy:run:login": "cypress run --spec 'cypress/e2e/login/**/*.cy.ts'",
+    "cy:run:inventory": "cypress run --spec 'cypress/e2e/inventory/**/*.cy.ts'",
+    "cy:run:cart": "cypress run --spec 'cypress/e2e/cart/**/*.cy.ts'",
+    "cy:run:checkout": "cypress run --spec 'cypress/e2e/checkout/**/*.cy.ts'",
+    "test": "cypress run",
+    "test:headed": "cypress run --headed",
+    "lint": "eslint . --ext .ts",
+    "type-check": "tsc --noEmit"
   },
   "keywords": [
     "cypress",
-    "ui-testing",
-    "automation",
-    "saucedemo"
+    "typescript",
+    "page-object-model",
+    "ui-automation",
+    "e2e-testing",
+    "saucedemo",
+    "test-automation",
+    "pom"
   ],
-  "author": "",
-  "license": "ISC",
+  "author": "Dustin Braun",
+  "license": "MIT",
   "engines": {
-    "node": "20.x"
+    "node": ">=20.0.0",
+    "npm": ">=10.0.0"
   },
   "devDependencies": {
-    "cypress": "^13.15.0"
+    "@types/node": "^20.11.0",
+    "@typescript-eslint/eslint-plugin": "^6.19.0",
+    "@typescript-eslint/parser": "^6.19.0",
+    "cypress": "^13.15.0",
+    "eslint": "^8.56.0",
+    "typescript": "^5.3.3"
   }
 }

@@ -1,23 +1,69 @@
 /// <reference types="cypress" />
-// ***********************************************
-// This example commands.ts shows you how to
-// create various custom commands and overwrite
-// existing commands.
-//
-// For more comprehensive examples of custom
-// commands please read more here:
-// https://on.cypress.io/custom-commands
-// ***********************************************
-//
-//
-// -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
-//
-//
-// -- This is a child command --
-// Cypress.Commands.add('drag', { prevSubject: 'element'}, (subject, options) => { ... })
-//
-//
+
+import { LoginPage } from '../pageObjects/LoginPage';
+
+/**
+ * Custom Cypress Commands for Saucedemo Application
+ */
+
+/**
+ * Login command - logs in a user with provided credentials
+ * @example cy.login('standard_user', 'secret_sauce')
+ */
+Cypress.Commands.add('login', (username: string, password: string) => {
+  const loginPage = new LoginPage();
+  loginPage.visit();
+  loginPage.login(username, password);
+});
+
+/**
+ * Login with fixture data
+ * @example cy.loginWithUser('standard_user')
+ */
+Cypress.Commands.add('loginWithUser', (userType: string) => {
+  cy.fixture('users').then((users) => {
+    const user = users[userType];
+    cy.login(user.username, user.password);
+  });
+});
+
+/**
+ * Clear session and cookies
+ */
+Cypress.Commands.add('clearSession', () => {
+  cy.clearCookies();
+  cy.clearLocalStorage();
+  cy.window().then((win) => {
+    win.sessionStorage.clear();
+  });
+});
+
+// TypeScript declarations for custom commands
+declare global {
+  namespace Cypress {
+    interface Chainable {
+      /**
+       * Custom command to login with username and password
+       * @example cy.login('standard_user', 'secret_sauce')
+       */
+      login(username: string, password: string): Chainable<void>;
+
+      /**
+       * Custom command to login using fixture user data
+       * @example cy.loginWithUser('standard_user')
+       */
+      loginWithUser(userType: string): Chainable<void>;
+
+      /**
+       * Custom command to clear session data
+       * @example cy.clearSession()
+       */
+      clearSession(): Chainable<void>;
+    }
+  }
+}
+
+export {};
 // -- This is a dual command --
 // Cypress.Commands.add('dismiss', { prevSubject: 'optional'}, (subject, options) => { ... })
 //
