@@ -1,10 +1,10 @@
 # Cypress UI Automation - Saucedemo
 
-[![CI](https://github.com/[username]/cypress-ui-saucedemo-automation/workflows/CI/badge.svg)](https://github.com/[username]/cypress-ui-saucedemo-automation/actions)
+[![CI](https://github.com/jptrp/cypress-ui-saucedemo-automation/workflows/CI/badge.svg)](https://github.com/jptrp/cypress-ui-saucedemo-automation/actions)
 [![Cypress](https://img.shields.io/badge/cypress-13.15.0-brightgreen.svg)](https://www.cypress.io/)
 [![TypeScript](https://img.shields.io/badge/typescript-5.3.3-blue.svg)](https://www.typescriptlang.org/)
 [![Tests](https://img.shields.io/badge/tests-71%20total-blue.svg)]()
-[![Pass Rate](https://img.shields.io/badge/pass%20rate-97%25-brightgreen.svg)]()
+[![Pass Rate](https://img.shields.io/badge/pass%20rate-100%25-brightgreen.svg)]()
 [![Node](https://img.shields.io/badge/node-20.x-green.svg)](https://nodejs.org/)
 
 Production-ready end-to-end UI automation framework for testing the [Saucedemo](https://www.saucedemo.com) e-commerce application using Cypress, TypeScript, and the Page Object Model pattern.
